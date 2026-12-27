@@ -13,6 +13,25 @@ pnpm exec zenn preview
 
 プレビューは通常 <http://localhost:8000> で開けます。
 
+## Codex Cloud
+
+Linux のシェルで公開用リポジトリのルートに移動します。環境に用意された Node.js と pnpm を有効にして、まず版を確認します。たとえば、環境提供の `/workspace/.setup/activate` がある場合は、内容と提供元を確認して同じ Bash で `. /workspace/.setup/activate` を実行します。
+
+```bash
+node --version
+pnpm --pm-on-fail=ignore --version
+```
+
+上の必要バージョンを満たす場合だけ次に進みます。`--pm-on-fail=ignore` は準備済みの pnpm を使い続けるための指定です。pnpm 自身の自動取得で、版の確認時にもロックファイルが書き換わる場合があります。初回または依存の変更後は `pnpm --pm-on-fail=ignore install --frozen-lockfile` で依存を揃えます。
+
+```bash
+pnpm --pm-on-fail=ignore run preview:cloud
+```
+
+Cloud の予約ポート 8000 を避け、通常は <http://127.0.0.1:4102> で待ち受けます。使用中なら CLI が次の番号を選ぶので、**起動ログの `Preview` に表示された URL** と対象の原稿を照合してください。手動で指定し直す場合は自分が起動したプロセスを Ctrl+C で終了し、空きポートを選んで、たとえば `pnpm --pm-on-fail=ignore exec zenn preview --host 127.0.0.1 --port 4112` とします。確認後は起動したシェルで Ctrl+C を押します。雛形を作るときも `pnpm --pm-on-fail=ignore exec zenn` に続けて下記のサブコマンドを指定します。
+
+作業ブランチと draft PR も GitHub で誰でも読めます。公開可能な変更だけを送り、本人の指示があるときに下記の `main` 反映と Zenn 同期へ進みます。
+
 ## 原稿を作る
 
 ```powershell
@@ -32,9 +51,9 @@ lint と diff の候補は原文と照合して判断し、スコアを正しさ
 
 ## 更新・公開する
 
-1. 原稿と画像を編集し、`pnpm exec zenn preview` で表示を確認します。
+1. 原稿と画像を編集し、[Cloud の手順](#codex-cloud) または PC の `pnpm exec zenn preview` で表示を確認します。
 2. タイトル、リンク、画像、公開してよい内容、`published` の値を確認します。本は `config.yaml` のチャプター一覧と順序も確認します。
-3. `git diff --check` と差分を確認してコミットし、`main` へ push します。Zenn の[リポジトリ設定](https://zenn.dev/dashboard/deploys?tab=repo_settings)で、デプロイ対象が `main` であることを確認済みです（2026-09-23）。設定を変えた場合は push 先も合わせてください。
+3. `git diff --check` と差分を確認してコミットします。同期を実施するときに `main` へ反映します。Zenn の[リポジトリ設定](https://zenn.dev/dashboard/deploys?tab=repo_settings)で、デプロイ対象が `main` であることを確認済みです（2026-09-23）。設定を変えた場合は push 先も合わせてください。
 4. Zenn の[デプロイ履歴](https://zenn.dev/dashboard/deploys)で同期結果を確認します。`published: true` の記事・本は公開対象です。
 
 ファイル名や本のディレクトリ名に使う slug を変えると、別の投稿として扱われます。Zenn の投稿を削除するときは、GitHub のファイルを消すだけでは足りません。Zenn の投稿管理画面でも削除してください。
