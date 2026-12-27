@@ -12,6 +12,9 @@
     }
   },
   "type": "module",
+  "scripts": {
+    "preview:cloud": "zenn preview --host 127.0.0.1 --port 4102"
+  },
   "devDependencies": {
     "zenn-cli": "0.5.4"
   }

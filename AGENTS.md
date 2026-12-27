@@ -22,7 +22,9 @@
 ## Git と検証
 
 - 作業前に `git status --short --branch` と remote を確認する。原則 `codex/<task-slug>` の専用ブランチを使い、対象ファイルだけを stage する。無関係な作業中変更を戻さない。
-- 原稿を変更したら `pnpm exec zenn preview` で表示、リンク、画像、見出し、front matter を確認する。本はチャプター順も確認する。
+- Codex Cloud では [Cloud の手順](README.md#codex-cloud) を使う。取得・送信先が公開の `degurum/degurum-zenn-contents-public` であることを照合し、編集前と push 前に `git fetch origin` を行う。初期ブランチをそのまま送らない。指定版または最新の `origin/main` を起点にし、再開時は main しか取得されていない可能性を考慮して作業ブランチも明示取得し、先行分を保護する。
+- 原稿を変更したら PC では `pnpm exec zenn preview`、Cloud では `pnpm --pm-on-fail=ignore run preview:cloud` で表示、リンク、画像、見出し、front matter を確認する。本はチャプター順も確認する。
 - commit 前に `git diff --check` と差分全体を確認し、公開してよい内容と出典を点検する。yomiyasu の導入・更新は `python3 -B scripts/verify_yomiyasu.py` で検証する。
 - push は現在の依頼で許可された宛先・範囲に行う。PR を作る場合は draft とし、明示指示なしに main へ merge しない。
+- Cloud の通常変更は公開可能な差分だけを作業ブランチへ送り、同じ作業元・統合先の既存 PR を更新するか draft PR を作る。GitHub コネクタで先端と CI を確認し、利用できなければ未確認の範囲を報告する。無断で `gh` や直接 API に切り替えない。
 - 最終報告に変更、検証、commit・push・公開の状態と未確認事項を示す。静的検査を記事内容や実機動作の保証にしない。
